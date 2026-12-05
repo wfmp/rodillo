@@ -586,5 +586,8 @@
     $("#fd-export").addEventListener("click", exportExcel);
   }
 
-  window.RodilloFood = { init, render, baseKcal };
+  /** Body weight on a day: latest weigh-in on or before it, else the weight in Ajustes. */
+  const weightAt = (k) => { const m = measureAt(k); return m ? m.weight : app.settings.weight || null; };
+
+  window.RodilloFood = { init, render, baseKcal, weightAt };
 })();

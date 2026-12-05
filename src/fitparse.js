@@ -112,7 +112,7 @@
         case 18: // session
           out.session = {
             start: values[2] != null ? values[2] + FIT_EPOCH_OFFSET : null, sport: values[5], subSport: values[6],
-            timerSeconds: values[8] != null ? values[8] / 1000 : null, avgHr: values[16], tss: values[35] != null ? values[35] / 10 : null,
+            timerSeconds: values[8] != null ? values[8] / 1000 : null, avgHr: values[16], calories: values[11] != null && values[11] !== 0xffff ? values[11] : null, tss: values[35] != null ? values[35] / 10 : null,
           };
           if (out.sport == null) { out.sport = values[5]; out.subSport = values[6]; }
           break;

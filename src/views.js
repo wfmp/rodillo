@@ -244,6 +244,7 @@
     if (opts.forward) {
       try { await uploadFitToIntervals(bytes, outName, name); } catch (e) { app.toast("intervals.icu: " + (e.message || e), "warn"); }
     }
+    if (fit.session && fit.session.calories) stats.deviceKcal = fit.session.calories;
     await H.saveRide({
       id: opts.id || "fit-" + start, source: opts.source || "fit", name, sport: sportName,
       ftp, stats, load, fileName: outName, dropboxPath, samples,
@@ -945,13 +946,25 @@
    * Activities of one local day with their energy: kJ of mechanical work for rides with power
    * (≈ kcal burned at ~24 % efficiency), the device calories for the rest.
    */
+  /** Keytel et al. (2005), male: gross kcal from average heart rate, weight and age; null without the inputs. */
+  function keytelKcal(avgHr, seconds, start) {
+    const birth = app.settings.birthDate;
+    const weight = window.RodilloFood && window.RodilloFood.weightAt ? window.RodilloFood.weightAt(A.dayKey(start)) : app.settings.weight;
+    if (!avgHr || !seconds || !birth || !weight) return null;
+    const age = (start * 1000 - new Date(birth).getTime()) / (365.2425 * 86400000);
+    const perMin = (-55.0969 + 0.6309 * avgHr + 0.1988 * weight + 0.2017 * age) / 4.184;
+    return perMin > 0 ? Math.round(perMin * seconds / 60) : null;
+  }
+
   async function dayActivities(day) {
     await loadData();
     const out = [];
     for (const s of summaries) {
       if (A.dayKey(s.start) !== day) continue;
-      const ext = external.find((x) => x.id === s.id);
-      const kcal = s.stats && s.stats.kj ? s.stats.kj : ext && ext.calories ? ext.calories : null;
+      // Same session as seen by intervals.icu (matched by time, ids differ for Bryton or imported files)
+      const ext = external.find((x) => x.id === s.id) || external.find((x) => x.calories && x.start < s.end + 600 && x.end > s.start - 600);
+      const st = s.stats || {};
+      const kcal = st.kj ? st.kj : ext && ext.calories ? ext.calories : st.deviceKcal ? st.deviceKcal : keytelKcal(st.avgHr, s.timerSeconds, s.start);
       out.push({ name: s.name, kcal, seconds: s.timerSeconds || (ext && ext.seconds) || 0 });
     }
     for (const x of externalOnly()) if (A.dayKey(x.start) === day) out.push({ name: sportFixes()[x.id] ? sportLabel(sportOf(x)) : x.name || sportLabel(x.type), kcal: x.calories, seconds: x.seconds || 0 });
