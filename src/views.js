@@ -690,6 +690,47 @@
     };
   }
 
+  // ---------- Own TRIMP load for watch activities ----------
+  const HR_LOAD_KEY = "rodillo.hrload";
+  const hrParams = () => (app.settings.hrRest || 50) + "/" + (app.settings.hrMax || 182);
+  const loadHrLoads = () => { try { return JSON.parse(localStorage.getItem(HR_LOAD_KEY) || "{}"); } catch (e) { return {}; } };
+
+  /** Replace intervals.icu's load with the app's own TRIMP x 0.56 where it has been computed for the current HR settings. */
+  function applyHrLoads(list) {
+    const cache = loadHrLoads(), params = hrParams();
+    for (const x of list) {
+      const c = cache[x.icuId];
+      if (!x.hasPower && c && c.p === params) x.load = c.load;
+    }
+  }
+
+  /** Fetch the HR stream of each watch activity without a computed load and store its TRIMP load. Returns how many changed. */
+  async function computeHrLoads(list, cfg, status) {
+    const cache = loadHrLoads(), params = hrParams();
+    const todo = list.filter((x) => !x.hasPower && x.icuId && x.avgHr && !(cache[x.icuId] && cache[x.icuId].p === params));
+    let n = 0;
+    for (let i = 0; i < todo.length; i++) {
+      const x = todo[i];
+      if (todo.length > 3) status.textContent = "Calculando carga por pulso " + (i + 1) + "/" + todo.length + "…";
+      try {
+        const res = await fetch("https://intervals.icu/api/v1/activity/" + encodeURIComponent(x.icuId) + "/streams?types=time,heartrate", {
+          headers: { Authorization: "Basic " + btoa("API_KEY:" + cfg.apiKey) },
+        });
+        if (!res.ok) continue;
+        const st = {};
+        for (const s of await res.json()) st[s.type] = s.data;
+        if (!st.heartrate || !st.time) { cache[x.icuId] = { p: params, load: x.load }; continue; }
+        const hr = streamsToColumns(st).cols.hr;
+        const load = Math.round(A.trimp(hr, app.settings.hrRest || 50, app.settings.hrMax || 182) * 0.56 * 10) / 10;
+        cache[x.icuId] = { p: params, load };
+        n++;
+        if (n % 10 === 0) try { localStorage.setItem(HR_LOAD_KEY, JSON.stringify(cache)); } catch (e) { /* ignore */ }
+      } catch (e) { /* retried on the next sync */ }
+    }
+    try { localStorage.setItem(HR_LOAD_KEY, JSON.stringify(cache)); } catch (e) { /* ignore */ }
+    return n;
+  }
+
   let icuRunning = false;
   async function syncIntervals(opts) {
     const auto = opts && opts.auto;
@@ -709,12 +750,15 @@
       if (res.status === 401 || res.status === 403) throw new Error("la API key no es válida (HTTP " + res.status + ")");
       if (!res.ok) throw new Error("HTTP " + res.status);
       const list = (await res.json()).filter((a) => a && a.start_date_local).map(mapIntervals);
+      applyHrLoads(list);
       await H.saveExternal(list);
       cfg.lastSync = Date.now(); saveIntervalsCfg(cfg);
       const fresh = list.filter((x) => !before.has(x.id)).length;
       if (!auto) app.toast(list.length + " actividades de intervals.icu.");
       else if (fresh && before.size) app.toast(fresh === 1 ? "1 actividad nueva de Garmin." : fresh + " actividades nuevas de Garmin.");
       const got = await downloadPowerRides(list, cfg, status);
+      // Heart-rate load computed here (same TRIMP as local rides) for watch activities without power
+      if (await computeHrLoads(list, cfg, status)) { applyHrLoads(list); await H.saveExternal(list); }
       // Watch activities with a known sport go to GoldenCheetah (Dropbox), skipping recordings of trainer sessions
       await loadData();
       let sent = await window.RodilloGcExport.exportPending(externalOnly(), sportOf, cfg.apiKey);
