@@ -53,7 +53,8 @@
     const rank = (x) => (x.hasPower ? 2 : 0) + (x.load > 0 ? 1 : 0);
     return external.filter((x) => !summaries.some((s) => overlaps(x, s))
       // when two external activities cover the same session (watch + trainer), keep the one with power
-      && !external.some((y) => y !== x && overlaps(x, y) && (rank(y) > rank(x) || (rank(y) === rank(x) && y.id < x.id))));
+      // (real time overlap only: back-to-back watch activities, e.g. two walks, are distinct sessions)
+      && !external.some((y) => y !== x && x.start < y.end && x.end > y.start && (rank(y) > rank(x) || (rank(y) === rank(x) && y.id < x.id))));
   }
 
   /** Combined training load per local day: TSS for rides with power, TRIMP × 0.56 otherwise. */
