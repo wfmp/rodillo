@@ -880,6 +880,15 @@
     renderDropboxSettings();
     $("#ble-log").textContent = B.bleLog.length ? B.bleLog.join("\n") : "Todavía no hay registro. Conecta el rodillo o el pulso.";
     $("#settings").hidden = false;
+    const seen = $("#hrmax-seen");
+    seen.hidden = true;
+    window.RodilloViews.maxHrRecord().then((r) => {
+      if (!r) return;
+      const d = new Date(r.start * 1000);
+      seen.textContent = "Mayor registrado: " + r.hr + " ppm · " + r.name + " " + d.getDate() + "." + (d.getMonth() + 1) + "." + String(d.getFullYear()).slice(2) + " (ver)";
+      seen.onclick = () => { $("#settings").hidden = true; r.open(); };
+      seen.hidden = false;
+    }).catch(() => {});
   }
   function saveSettings(ev) {
     ev.preventDefault();

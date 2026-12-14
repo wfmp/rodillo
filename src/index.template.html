@@ -532,6 +532,7 @@ body.no-trainer .tabs [data-tab="library"], body.no-trainer #chip-trainer, body.
 .fd-check { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--muted); border-radius: 5px; margin-right: 10px; vertical-align: -4px; box-sizing: border-box; }
 tr.picked .fd-check { background: var(--ok); border-color: var(--ok); }
 tr.picked td { background: var(--panel-2); }
+.linklike { background: none; border: 0; padding: 0 0 8px; text-align: left; text-decoration: underline; cursor: pointer; font: inherit; color: var(--muted); }
 </style>
 </head>
 <body data-view="library">
@@ -943,6 +944,7 @@ tr.picked td { background: var(--panel-2); }
       <label class="field" for="set-hrmax"><span class="label">Pulso máximo (ppm)</span><input id="set-hrmax" type="number" min="120" max="230" step="1" inputmode="numeric"></label>
       <label class="field" for="set-hrrest"><span class="label">Pulso en reposo (ppm)</span><input id="set-hrrest" type="number" min="30" max="100" step="1" inputmode="numeric"></label>
     </div>
+    <button class="linklike muted small" id="hrmax-seen" type="button" hidden></button>
     <label class="field" for="set-hrzones"><span class="label">Inicio de zonas Z2 Z3 Z4 Z5 (ppm)</span><input id="set-hrzones" type="text" inputmode="numeric" placeholder="vacío = % de la reserva de pulso, p. ej. 133 145 160 167"></label>
     <p class="muted small settings-note">Pulso máximo y en reposo definen la carga (TRIMP). Las zonas de laboratorio (umbrales) sustituyen a las calculadas por porcentaje.</p>
     <label class="check" for="set-autopause"><input id="set-autopause" type="checkbox"><span>Pausa automática<small>Se detiene si dejas de pedalear 5 s y sigue al volver.</small></span></label>

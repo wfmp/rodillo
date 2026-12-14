@@ -169,16 +169,16 @@
       const metrics = s.curve
         ? [st.np ? st.np + " W NP" : (st.avgPower || 0) + " W", "TSS " + Math.round(s.load || 0)]
         : ["carga " + Math.round(s.load || 0)];
-      if (st.avgHr) metrics.push(st.avgHr + " ppm");
+      if (st.avgHr) metrics.push(st.avgHr + " ppm" + (st.maxHr ? " (máx " + st.maxHr + ")" : ""));
       return app.el("button", { class: "act-row", type: "button", onclick: () => openActivity(s.id) },
         app.el("span", { class: "act-date" }, fmtDate(s.start), app.el("small", {}, fmtTimeOfDay(s.start))),
-        app.el("span", { class: "act-name" }, s.name, app.el("small", {}, s.source === "app" ? "Rodillo" : s.source === "icu" ? (s.sport || "Bici") + " · intervals.icu" : "FIT importado")),
+        app.el("span", { class: "act-name" }, s.name, app.el("small", {}, s.source === "app" ? "Rodillo" : s.source === "icu" ? (s.sport || "Bici") + " · intervals.icu" : s.source === "bryton" ? "Bryton" : "FIT importado")),
         app.el("span", { class: "act-dur num" }, fmtDur(s.timerSeconds)),
         app.el("span", { class: "act-metrics num" }, metrics.join(" · ")));
     }
     const x = it.x;
     const metrics = ["carga " + Math.round(x.load || 0)];
-    if (x.avgHr) metrics.push(x.avgHr + " ppm");
+    if (x.avgHr) metrics.push(x.avgHr + " ppm" + (x.maxHr ? " (máx " + x.maxHr + ")" : ""));
     const sport = sportOf(x);
     const unclassified = GENERIC_TYPE.test(sport) && !sportFixes()[x.id];
     const title = sportFixes()[x.id] ? sportLabel(sport) : x.name || sportLabel(sport);
@@ -683,7 +683,7 @@
     return {
       id: "icu-" + a.id, start, end: start + (a.elapsed_time || seconds), seconds, name: a.name, type: a.type || "Actividad",
       load: Math.round((load || 0) * 10) / 10, hasPower, avgHr: a.average_heartrate ? Math.round(a.average_heartrate) : null,
-      icuId: a.id, ftp: a.icu_ftp || null, bike,
+      icuId: a.id, ftp: a.icu_ftp || null, bike, maxHr: a.max_heartrate ? Math.round(a.max_heartrate) : null,
       calories: a.calories != null ? Math.round(a.calories) : null,
     };
   }
@@ -1013,5 +1013,19 @@
     return out;
   }
 
-  window.RodilloViews = { init, showTab, loadData, dayActivities, importFitBytes, refreshDataView, summariesCache: () => summaries };
+  /** Highest heart rate on record across local and watch activities: {hr, name, start, open()} or null. */
+  async function maxHrRecord() {
+    await loadData();
+    let best = null;
+    for (const s of summaries) {
+      const hr = s.stats && s.stats.maxHr;
+      if (hr && (!best || hr > best.hr)) best = { hr, name: s.name, start: s.start, open: () => openActivity(s.id) };
+    }
+    for (const x of external) {
+      if (x.maxHr && (!best || x.maxHr > best.hr)) best = { hr: x.maxHr, name: sportFixes()[x.id] ? sportLabel(sportOf(x)) : x.name || sportLabel(sportOf(x)), start: x.start, open: () => openExternal(x) };
+    }
+    return best;
+  }
+
+  window.RodilloViews = { maxHrRecord, init, showTab, loadData, dayActivities, importFitBytes, refreshDataView, summariesCache: () => summaries };
 })();
