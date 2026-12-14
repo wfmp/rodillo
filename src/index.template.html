@@ -935,7 +935,16 @@ tr.picked td { background: var(--panel-2); }
       <label class="field" for="set-height"><span class="label">Altura (cm)</span><input id="set-height" type="number" min="100" max="230" step="1" inputmode="numeric"></label>
       <label class="field" for="set-birth"><span class="label">Fecha de nacimiento</span><input id="set-birth" type="date"></label>
     </div>
-    <p class="muted small settings-note">Altura y fecha de nacimiento sirven para las calorías basales de Comidas. Se guardan solo en este dispositivo.</p>
+    <div class="ms-fields">
+      <label class="field" for="set-bmr"><span class="label">BMR medido (kcal/día)</span><input id="set-bmr" type="number" min="800" max="4000" step="1" inputmode="numeric" placeholder="vacío = fórmula"></label>
+    </div>
+    <p class="muted small settings-note">Altura, fecha de nacimiento y BMR sirven para las calorías basales de Comidas. Con BMR medido (calorimetría) se usa ese valor × 1.2 en vez de las fórmulas.</p>
+    <div class="ms-fields">
+      <label class="field" for="set-hrmax"><span class="label">Pulso máximo (ppm)</span><input id="set-hrmax" type="number" min="120" max="230" step="1" inputmode="numeric"></label>
+      <label class="field" for="set-hrrest"><span class="label">Pulso en reposo (ppm)</span><input id="set-hrrest" type="number" min="30" max="100" step="1" inputmode="numeric"></label>
+    </div>
+    <label class="field" for="set-hrzones"><span class="label">Inicio de zonas Z2 Z3 Z4 Z5 (ppm)</span><input id="set-hrzones" type="text" inputmode="numeric" placeholder="vacío = % de la reserva de pulso, p. ej. 133 145 160 167"></label>
+    <p class="muted small settings-note">Pulso máximo y en reposo definen la carga (TRIMP). Las zonas de laboratorio (umbrales) sustituyen a las calculadas por porcentaje.</p>
     <label class="check" for="set-autopause"><input id="set-autopause" type="checkbox"><span>Pausa automática<small>Se detiene si dejas de pedalear 5 s y sigue al volver.</small></span></label>
     <label class="check" for="set-sounds"><input id="set-sounds" type="checkbox"><span>Pitidos<small>Cuenta atrás de 3 s antes de cada cambio de bloque.</small></span></label>
     <label class="check" for="set-sim"><input id="set-sim" type="checkbox"><span>Modo simulador<small>Para probar la app sin rodillo: el botón Rodillo conecta un rodillo y un pulso ficticios.</small></span></label>

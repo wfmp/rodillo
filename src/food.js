@@ -69,6 +69,7 @@
   /** Base expenditure without exercise: min(Mifflin, Katch-McArdle, Harris-Benedict) x 1.2, as in the spreadsheet. */
   function baseKcal(k) {
     const s = app.settings;
+    if (s.bmr) return s.bmr * 1.2;
     const m = measureAt(k);
     if (!m || !s.height || !s.birthDate) return null;
     const w = m.weight, h = s.height;
@@ -83,7 +84,7 @@
   function missingForBase(k) {
     const miss = [];
     if (!app.settings.height) miss.push("la altura (Ajustes)");
-    if (!app.settings.birthDate) miss.push("la fecha de nacimiento (Ajustes)");
+    if (!app.settings.bmr && !app.settings.birthDate) miss.push("la fecha de nacimiento (Ajustes)");
     if (!measureAt(k)) miss.push(window.RodilloMeasures.load().length ? "una medida de peso anterior a este día" : "tus medidas (pestaña Medidas: importa el Excel o añade un peso)");
     return "Para la basal falta " + miss.join(", ") + ".";
   }

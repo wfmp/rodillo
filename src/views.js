@@ -405,7 +405,7 @@
       const rest = app.settings.hrRest || 50, max = app.settings.hrMax || 182;
       const at = (f) => rest + f * (max - rest);
       const lo = Math.floor((Math.min(...vals) - 10) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 5) / 10) * 10;
-      const edges = [0, at(0.6), at(0.7), at(0.8), at(0.9), 250];
+      const edges = [0, ...app.hrZoneStarts(), 250];
       $("#act-hr-box").hidden = false;
       C.mount($("#act-hr"), {
         x: { type: "linear", min: 0, max: n, ticks: timeTicks(n) },
@@ -443,11 +443,8 @@
     }
   }
 
-  function zoneOfHr(hr) {
-    const rest = app.settings.hrRest || 50, max = app.settings.hrMax || 182;
-    const r = (hr - rest) / (max - rest);
-    return r < 0.6 ? 1 : r < 0.7 ? 2 : r < 0.8 ? 3 : r < 0.9 ? 4 : 5;
-  }
+  const zoneOfHr = (hr) => app.hrZone(hr);
+
 
   /** Average consecutive samples into at most maxPoints buckets. */
   function bucket(values, maxPoints) {

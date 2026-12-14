@@ -11,7 +11,7 @@
   const H = window.RodilloHistory;
   const DOC = "datos/sync.json";
   const SNAP_KEY = "rodillo.sync";
-  const SETTINGS_KEYS = ["ftp", "weight", "height", "birthDate", "hrMax", "hrRest", "autoPause", "sounds"];
+  const SETTINGS_KEYS = ["ftp", "weight", "height", "birthDate", "hrMax", "hrRest", "hrZones", "bmr", "autoPause", "sounds"];
   // localStorage keys whose changes should trigger a sync
   const WATCHED = ["rodillo.medidas", "rodillo.foods", "rodillo.foodlog", "rodillo.imported", "rodillo.settings", "rodillo.intervals", "rodillo.sportfix"];
   let app = null;

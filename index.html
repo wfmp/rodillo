@@ -935,7 +935,16 @@ tr.picked td { background: var(--panel-2); }
       <label class="field" for="set-height"><span class="label">Altura (cm)</span><input id="set-height" type="number" min="100" max="230" step="1" inputmode="numeric"></label>
       <label class="field" for="set-birth"><span class="label">Fecha de nacimiento</span><input id="set-birth" type="date"></label>
     </div>
-    <p class="muted small settings-note">Altura y fecha de nacimiento sirven para las calorías basales de Comidas. Se guardan solo en este dispositivo.</p>
+    <div class="ms-fields">
+      <label class="field" for="set-bmr"><span class="label">BMR medido (kcal/día)</span><input id="set-bmr" type="number" min="800" max="4000" step="1" inputmode="numeric" placeholder="vacío = fórmula"></label>
+    </div>
+    <p class="muted small settings-note">Altura, fecha de nacimiento y BMR sirven para las calorías basales de Comidas. Con BMR medido (calorimetría) se usa ese valor × 1.2 en vez de las fórmulas.</p>
+    <div class="ms-fields">
+      <label class="field" for="set-hrmax"><span class="label">Pulso máximo (ppm)</span><input id="set-hrmax" type="number" min="120" max="230" step="1" inputmode="numeric"></label>
+      <label class="field" for="set-hrrest"><span class="label">Pulso en reposo (ppm)</span><input id="set-hrrest" type="number" min="30" max="100" step="1" inputmode="numeric"></label>
+    </div>
+    <label class="field" for="set-hrzones"><span class="label">Inicio de zonas Z2 Z3 Z4 Z5 (ppm)</span><input id="set-hrzones" type="text" inputmode="numeric" placeholder="vacío = % de la reserva de pulso, p. ej. 133 145 160 167"></label>
+    <p class="muted small settings-note">Pulso máximo y en reposo definen la carga (TRIMP). Las zonas de laboratorio (umbrales) sustituyen a las calculadas por porcentaje.</p>
     <label class="check" for="set-autopause"><input id="set-autopause" type="checkbox"><span>Pausa automática<small>Se detiene si dejas de pedalear 5 s y sigue al volver.</small></span></label>
     <label class="check" for="set-sounds"><input id="set-sounds" type="checkbox"><span>Pitidos<small>Cuenta atrás de 3 s antes de cada cambio de bloque.</small></span></label>
     <label class="check" for="set-sim"><input id="set-sim" type="checkbox"><span>Modo simulador<small>Para probar la app sin rodillo: el botón Rodillo conecta un rodillo y un pulso ficticios.</small></span></label>
@@ -1112,7 +1121,7 @@ tr.picked td { background: var(--panel-2); }
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.RODILLO_PLAN = [{"id": "2026-10-26_W1_B_VO2_4x3", "name": "2026-10-26_W1_B_VO2_4x3", "description": "VO2max 4x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-10-27_W1_C_SweetSpot_Sprints", "name": "2026-10-27_W1_C_SweetSpot_Sprints", "description": "Sweet spot 40min @85% + 6x12s sprints", "segments": [[600, 50, 75], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [300, 60, 40]]}, {"id": "2026-10-31_W1_A_Anaerobic_8x30s", "name": "2026-10-31_W1_A_Anaerobic_8x30s", "description": "Anaerobic 8x30s @150% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-02_W2_B_VO2_4x3", "name": "2026-11-02_W2_B_VO2_4x3", "description": "VO2max 4x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-05_W2_C_SweetSpot_Short", "name": "2026-11-05_W2_C_SweetSpot_Short", "description": "Short sweet spot 20min @85% (optional)", "segments": [[600, 50, 75], [1200, 85, 85], [300, 60, 40]]}, {"id": "2026-11-13_W3_B_VO2_5x3", "name": "2026-11-13_W3_B_VO2_5x3", "description": "VO2max 5x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-15_W3_A_Repeated_2x6x30s-30s", "name": "2026-11-15_W3_A_Repeated_2x6x30s-30s", "description": "Repeated sprints: 2 sets of 6x30s @130% / 30s easy", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [300, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-16_W4_B_VO2_5x3", "name": "2026-11-16_W4_B_VO2_5x3", "description": "VO2max 5x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-19_W4_C_SweetSpot_Sprints", "name": "2026-11-19_W4_C_SweetSpot_Sprints", "description": "Sweet spot 40min @85% + 6x12s sprints", "segments": [[600, 50, 75], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [300, 60, 40]]}, {"id": "2026-11-22_W4_A_Anaerobic_6x45s", "name": "2026-11-22_W4_A_Anaerobic_6x45s", "description": "Anaerobic capacity: 6x45s @125% / 90s easy", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-24_W5_B_VO2_5x4", "name": "2026-11-24_W5_B_VO2_5x4", "description": "VO2max 5x4min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-28_W5_FTP_Test_20min", "name": "2026-11-28_W5_FTP_Test_20min", "description": "FTP test: 20min max effort in slope/resistance mode, not ERG", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [300, 105, 105], [600, 50, 50], [1200, 100, 100], [300, 50, 50], [600, 60, 40]]}]; window.RODILLO_BUILD = "20261210004215";</script>
+<script>window.RODILLO_PLAN = [{"id": "2026-10-26_W1_B_VO2_4x3", "name": "2026-10-26_W1_B_VO2_4x3", "description": "VO2max 4x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-10-27_W1_C_SweetSpot_Sprints", "name": "2026-10-27_W1_C_SweetSpot_Sprints", "description": "Sweet spot 40min @85% + 6x12s sprints", "segments": [[600, 50, 75], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [300, 60, 40]]}, {"id": "2026-10-31_W1_A_Anaerobic_8x30s", "name": "2026-10-31_W1_A_Anaerobic_8x30s", "description": "Anaerobic 8x30s @150% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [150, 50, 50], [30, 150, 150], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-02_W2_B_VO2_4x3", "name": "2026-11-02_W2_B_VO2_4x3", "description": "VO2max 4x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-05_W2_C_SweetSpot_Short", "name": "2026-11-05_W2_C_SweetSpot_Short", "description": "Short sweet spot 20min @85% (optional)", "segments": [[600, 50, 75], [1200, 85, 85], [300, 60, 40]]}, {"id": "2026-11-13_W3_B_VO2_5x3", "name": "2026-11-13_W3_B_VO2_5x3", "description": "VO2max 5x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-15_W3_A_Repeated_2x6x30s-30s", "name": "2026-11-15_W3_A_Repeated_2x6x30s-30s", "description": "Repeated sprints: 2 sets of 6x30s @130% / 30s easy", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [300, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [30, 130, 130], [30, 50, 50], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-16_W4_B_VO2_5x3", "name": "2026-11-16_W4_B_VO2_5x3", "description": "VO2max 5x3min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [180, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-19_W4_C_SweetSpot_Sprints", "name": "2026-11-19_W4_C_SweetSpot_Sprints", "description": "Sweet spot 40min @85% + 6x12s sprints", "segments": [[600, 50, 75], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [384, 85, 85], [12, 200, 200], [300, 60, 40]]}, {"id": "2026-11-22_W4_A_Anaerobic_6x45s", "name": "2026-11-22_W4_A_Anaerobic_6x45s", "description": "Anaerobic capacity: 6x45s @125% / 90s easy", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [45, 125, 125], [90, 50, 50], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-24_W5_B_VO2_5x4", "name": "2026-11-24_W5_B_VO2_5x4", "description": "VO2max 5x4min @118% FTP", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [240, 118, 118], [180, 50, 50], [480, 60, 40]]}, {"id": "2026-11-28_W5_FTP_Test_20min", "name": "2026-11-28_W5_FTP_Test_20min", "description": "FTP test: 20min max effort in slope/resistance mode, not ERG", "segments": [[600, 50, 75], [120, 90, 90], [60, 55, 55], [30, 120, 120], [60, 55, 55], [30, 120, 120], [180, 55, 55], [300, 105, 105], [600, 50, 50], [1200, 100, 100], [300, 50, 50], [600, 60, 40]]}]; window.RODILLO_BUILD = "20261214051837";</script>
 <script>/* FIT file encoder for indoor cycling activities (power, heart rate, cadence, speed). */
 (function (root) {
   "use strict";
@@ -3006,7 +3015,7 @@ tr.picked td { background: var(--panel-2); }
       const rest = app.settings.hrRest || 50, max = app.settings.hrMax || 182;
       const at = (f) => rest + f * (max - rest);
       const lo = Math.floor((Math.min(...vals) - 10) / 10) * 10, hi = Math.ceil((Math.max(...vals) + 5) / 10) * 10;
-      const edges = [0, at(0.6), at(0.7), at(0.8), at(0.9), 250];
+      const edges = [0, ...app.hrZoneStarts(), 250];
       $("#act-hr-box").hidden = false;
       C.mount($("#act-hr"), {
         x: { type: "linear", min: 0, max: n, ticks: timeTicks(n) },
@@ -3044,11 +3053,8 @@ tr.picked td { background: var(--panel-2); }
     }
   }
 
-  function zoneOfHr(hr) {
-    const rest = app.settings.hrRest || 50, max = app.settings.hrMax || 182;
-    const r = (hr - rest) / (max - rest);
-    return r < 0.6 ? 1 : r < 0.7 ? 2 : r < 0.8 ? 3 : r < 0.9 ? 4 : 5;
-  }
+  const zoneOfHr = (hr) => app.hrZone(hr);
+
 
   /** Average consecutive samples into at most maxPoints buckets. */
   function bucket(values, maxPoints) {
@@ -4257,6 +4263,7 @@ tr.picked td { background: var(--panel-2); }
   /** Base expenditure without exercise: min(Mifflin, Katch-McArdle, Harris-Benedict) x 1.2, as in the spreadsheet. */
   function baseKcal(k) {
     const s = app.settings;
+    if (s.bmr) return s.bmr * 1.2;
     const m = measureAt(k);
     if (!m || !s.height || !s.birthDate) return null;
     const w = m.weight, h = s.height;
@@ -4271,7 +4278,7 @@ tr.picked td { background: var(--panel-2); }
   function missingForBase(k) {
     const miss = [];
     if (!app.settings.height) miss.push("la altura (Ajustes)");
-    if (!app.settings.birthDate) miss.push("la fecha de nacimiento (Ajustes)");
+    if (!app.settings.bmr && !app.settings.birthDate) miss.push("la fecha de nacimiento (Ajustes)");
     if (!measureAt(k)) miss.push(window.RodilloMeasures.load().length ? "una medida de peso anterior a este día" : "tus medidas (pestaña Medidas: importa el Excel o añade un peso)");
     return "Para la basal falta " + miss.join(", ") + ".";
   }
@@ -4793,7 +4800,7 @@ tr.picked td { background: var(--panel-2); }
   const H = window.RodilloHistory;
   const DOC = "datos/sync.json";
   const SNAP_KEY = "rodillo.sync";
-  const SETTINGS_KEYS = ["ftp", "weight", "height", "birthDate", "hrMax", "hrRest", "autoPause", "sounds"];
+  const SETTINGS_KEYS = ["ftp", "weight", "height", "birthDate", "hrMax", "hrRest", "hrZones", "bmr", "autoPause", "sounds"];
   // localStorage keys whose changes should trigger a sync
   const WATCHED = ["rodillo.medidas", "rodillo.foods", "rodillo.foodlog", "rodillo.imported", "rodillo.settings", "rodillo.intervals", "rodillo.sportfix"];
   let app = null;
@@ -5882,12 +5889,19 @@ tr.picked td { background: var(--panel-2); }
     return seg[0] <= SPRINT_MAX_SECONDS && pct >= SPRINT_MIN_PCT;
   }
 
-  /** Heart-rate zone by heart-rate reserve (Karvonen): Z1 < 60 %, Z2 < 70 %, Z3 < 80 %, Z4 < 90 %, Z5 above. */
-  function hrZone(hr) {
+  /** Lower HR limit of zones Z2..Z5: lab thresholds from Ajustes, else 60/70/80/90 % of heart-rate reserve. */
+  function hrZoneStarts() {
+    if (settings.hrZones && settings.hrZones.length === 4) return settings.hrZones;
     const rest = settings.hrRest || 50, max = settings.hrMax || 182;
-    const r = (hr - rest) / (max - rest);
-    return r < 0.6 ? 1 : r < 0.7 ? 2 : r < 0.8 ? 3 : r < 0.9 ? 4 : 5;
+    return [0.6, 0.7, 0.8, 0.9].map((f) => rest + f * (max - rest));
   }
+  function hrZone(hr) {
+    const starts = hrZoneStarts();
+    let z = 1;
+    for (const s of starts) if (hr >= s) z++;
+    return z;
+  }
+
 
   // ---------- FTP ramp test ----------
   const RAMP_WARMUP = 300, RAMP_COOLDOWN = 300, RAMP_START_PCT = 60, RAMP_STEP_PCT = 6, RAMP_STEPS = 40;
@@ -6334,6 +6348,10 @@ tr.picked td { background: var(--panel-2); }
     $("#set-sounds").checked = settings.sounds;
     $("#set-autopause").checked = settings.autoPause;
     $("#set-height").value = settings.height || "";
+    $("#set-bmr").value = settings.bmr || "";
+    $("#set-hrmax").value = settings.hrMax || "";
+    $("#set-hrrest").value = settings.hrRest || "";
+    $("#set-hrzones").value = (settings.hrZones || []).join(" ");
     $("#set-birth").value = settings.birthDate || "";
     renderDropboxSettings();
     $("#ble-log").textContent = B.bleLog.length ? B.bleLog.join("\n") : "Todavía no hay registro. Conecta el rodillo o el pulso.";
@@ -6352,6 +6370,11 @@ tr.picked td { background: var(--panel-2); }
     if (!settings.simulator && devices.trainer instanceof B.SimulatedRig) { releaseTrainer(); setChip("trainer", "off", "Rodillo"); }
     document.body.classList.toggle("no-trainer", !B.bluetoothAvailable() && !settings.simulator);
     settings.height = parseFloat($("#set-height").value) || null;
+    settings.bmr = parseFloat($("#set-bmr").value) || null;
+    settings.hrMax = parseInt($("#set-hrmax").value, 10) || 182;
+    settings.hrRest = parseInt($("#set-hrrest").value, 10) || 50;
+    const zones = ($("#set-hrzones").value.match(/\d+/g) || []).map(Number);
+    settings.hrZones = zones.length === 4 && zones.every((z, i) => !i || z > zones[i - 1]) ? zones : null;
     settings.birthDate = $("#set-birth").value || null;
     store.set("settings", settings);
     $("#settings").hidden = true;
@@ -6480,7 +6503,7 @@ tr.picked td { background: var(--panel-2); }
       toast("FTP actualizado a " + settings.ftp + " W.");
     });
     $("#wk-start").addEventListener("click", () => { if (previewWorkout) startRide(previewWorkout); });
-    window.RodilloApp = { $, el, toast, settings, store, fmtTime, showView, describeWorkout, renderLibrary };
+    window.RodilloApp = { $, el, toast, settings, hrZone, hrZoneStarts, store, fmtTime, showView, describeWorkout, renderLibrary };
     window.RodilloViews.init(window.RodilloApp);
     window.RodilloMeasures.init(window.RodilloApp);
     window.RodilloFood.init(window.RodilloApp);

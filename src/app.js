@@ -413,12 +413,19 @@
     return seg[0] <= SPRINT_MAX_SECONDS && pct >= SPRINT_MIN_PCT;
   }
 
-  /** Heart-rate zone by heart-rate reserve (Karvonen): Z1 < 60 %, Z2 < 70 %, Z3 < 80 %, Z4 < 90 %, Z5 above. */
-  function hrZone(hr) {
+  /** Lower HR limit of zones Z2..Z5: lab thresholds from Ajustes, else 60/70/80/90 % of heart-rate reserve. */
+  function hrZoneStarts() {
+    if (settings.hrZones && settings.hrZones.length === 4) return settings.hrZones;
     const rest = settings.hrRest || 50, max = settings.hrMax || 182;
-    const r = (hr - rest) / (max - rest);
-    return r < 0.6 ? 1 : r < 0.7 ? 2 : r < 0.8 ? 3 : r < 0.9 ? 4 : 5;
+    return [0.6, 0.7, 0.8, 0.9].map((f) => rest + f * (max - rest));
   }
+  function hrZone(hr) {
+    const starts = hrZoneStarts();
+    let z = 1;
+    for (const s of starts) if (hr >= s) z++;
+    return z;
+  }
+
 
   // ---------- FTP ramp test ----------
   const RAMP_WARMUP = 300, RAMP_COOLDOWN = 300, RAMP_START_PCT = 60, RAMP_STEP_PCT = 6, RAMP_STEPS = 40;
@@ -865,6 +872,10 @@
     $("#set-sounds").checked = settings.sounds;
     $("#set-autopause").checked = settings.autoPause;
     $("#set-height").value = settings.height || "";
+    $("#set-bmr").value = settings.bmr || "";
+    $("#set-hrmax").value = settings.hrMax || "";
+    $("#set-hrrest").value = settings.hrRest || "";
+    $("#set-hrzones").value = (settings.hrZones || []).join(" ");
     $("#set-birth").value = settings.birthDate || "";
     renderDropboxSettings();
     $("#ble-log").textContent = B.bleLog.length ? B.bleLog.join("\n") : "Todavía no hay registro. Conecta el rodillo o el pulso.";
@@ -883,6 +894,11 @@
     if (!settings.simulator && devices.trainer instanceof B.SimulatedRig) { releaseTrainer(); setChip("trainer", "off", "Rodillo"); }
     document.body.classList.toggle("no-trainer", !B.bluetoothAvailable() && !settings.simulator);
     settings.height = parseFloat($("#set-height").value) || null;
+    settings.bmr = parseFloat($("#set-bmr").value) || null;
+    settings.hrMax = parseInt($("#set-hrmax").value, 10) || 182;
+    settings.hrRest = parseInt($("#set-hrrest").value, 10) || 50;
+    const zones = ($("#set-hrzones").value.match(/\d+/g) || []).map(Number);
+    settings.hrZones = zones.length === 4 && zones.every((z, i) => !i || z > zones[i - 1]) ? zones : null;
     settings.birthDate = $("#set-birth").value || null;
     store.set("settings", settings);
     $("#settings").hidden = true;
@@ -1011,7 +1027,7 @@
       toast("FTP actualizado a " + settings.ftp + " W.");
     });
     $("#wk-start").addEventListener("click", () => { if (previewWorkout) startRide(previewWorkout); });
-    window.RodilloApp = { $, el, toast, settings, store, fmtTime, showView, describeWorkout, renderLibrary };
+    window.RodilloApp = { $, el, toast, settings, hrZone, hrZoneStarts, store, fmtTime, showView, describeWorkout, renderLibrary };
     window.RodilloViews.init(window.RodilloApp);
     window.RodilloMeasures.init(window.RodilloApp);
     window.RodilloFood.init(window.RodilloApp);
